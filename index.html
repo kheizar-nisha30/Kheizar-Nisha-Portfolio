@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kheizar Nisha S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112240;
+    --navy-card: #172a46;
+    --blue: #1A73E8;
+    --blue-light: #4A9EFF;
+    --accent: #4FC3F7;
+    --white: #FFFFFF;
+    --off-white: #F0F6FF;
+    --text-muted: #8BA4C0;
+    --text-secondary: #B8CFE8;
+    --border: rgba(74,158,255,0.18);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 10%; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .divider {
+    width: 48px; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute; top: 10%; right: 5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,115,232,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 6%;
+    width: 100%; flex-wrap: wrap;
+  }
+  .hero-text { flex: 1; min-width: 280px; }
+  .hero-greeting {
+    font-size: 1rem; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    line-height: 1.8;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem; }
+  .chip {
+    background: rgba(74,158,255,0.12);
+    border: 1px solid rgba(74,158,255,0.3);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--text-secondary);
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500; font-size: 0.9rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Photo avatar */
+  .hero-photo-wrap {
+    flex-shrink: 0;
+    position: relative;
+  }
+  .hero-photo-ring {
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    padding: 6px;
+    background: rgba(26,115,232,0.08);
+    position: relative;
+  }
+  .hero-photo-ring::before {
+    content: '';
+    position: absolute; inset: -12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(74,158,255,0.25);
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-photo-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy-card));
+    border: 2px solid rgba(74,158,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar-initials {
+    font-family: var(--font-display);
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    user-select: none;
+  }
+  .photo-badge {
+    position: absolute; bottom: 12px; right: 8px;
+    background: var(--blue);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--navy);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--navy-mid);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--text-secondary);
+    font-size: 0.97rem;
+    line-height: 1.9;
+    margin-bottom: 1rem;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-category {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .skill-category-title {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-category-title::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    background: rgba(74,158,255,0.1);
+    border: 1px solid rgba(74,158,255,0.2);
+    color: var(--text-secondary);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--navy-mid); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: rgba(74,158,255,0.4); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 44px; height: 44px;
+    background: rgba(26,115,232,0.18);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tech {
+    background: rgba(79,195,247,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(79,195,247,0.2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.72rem; font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 6px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--blue), var(--accent), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2rem;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--accent);
+  }
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .timeline-meta {
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .timeline-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .timeline-desc li { margin-bottom: 4px; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--navy-mid); }
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .achievement-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .achievement-icon {
+    font-size: 1.5rem; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .achievement-title {
+    font-weight: 600; font-size: 0.92rem;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .achievement-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    display: flex; gap: 1rem; align-items: center;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(74,158,255,0.4); }
+  .cert-logo {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(26,115,232,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-name {
+    font-weight: 600; font-size: 0.88rem;
+    color: var(--white); margin-bottom: 2px;
+  }
+  .cert-issuer {
+    font-size: 0.76rem; color: var(--accent);
+    font-weight: 500;
+  }
+  .cert-date {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ── RESUME ── */
+  #resume {
+    background: var(--navy-mid);
+    text-align: center;
+  }
+  .resume-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .resume-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .resume-card p {
+    color: var(--text-muted);
+    margin: 1rem 0 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    padding: 12px 16px;
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .contact-link:hover { color: var(--accent); border-color: rgba(74,158,255,0.35); }
+  .contact-link-icon { font-size: 1.1rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: var(--text-muted); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--blue-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 10%;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    section { padding: 80px 6%; }
+    nav { padding: 0 6%; }
+    .nav-links { display: none; }
+    .hero-inner { flex-direction: column-reverse; align-items: center; text-align: center; }
+    .hero-cta { justify-content: center; }
+    .hero-chips { justify-content: center; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-photo-ring { width: 200px; height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">KN</span>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="hero-greeting">👋 Hello, I'm</p>
+      <h1 class="hero-name">Kheizar <span>Nisha S</span></h1>
+      <p class="hero-tagline">Aspiring Software Engineer &nbsp;|&nbsp; Java Developer<br/>Cloud Computing Enthusiast </p>
+      <div class="hero-chips">
+        <span class="chip">☕ Java</span>
+        <span class="chip">☁️ AWS</span>
+        <span class="chip">🧠 DSA</span>
+        <span class="chip">🗃️ SQL</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <div class="hero-photo-inner">
+            <img src="kheizar.jpeg" alt="Kheizar Nisha S"
+                 style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;transform: scale(1.2);"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Get to know me</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Final-year Integrated M.Tech Software Engineering student at VIT Vellore with a strong foundation in Java, Data Structures & Algorithms, Cloud Computing, and Software Development. Experienced in building projects across cloud infrastructure, cybersecurity, and machine learning, with hands-on exposure to AWS services and modern development practices. Passionate about designing scalable solutions, solving complex problems, and continuously learning emerging technologies. Currently seeking software engineering opportunities to apply technical skills and contribute to impactful products.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-number">Java</span>
+        <span class="stat-label">Primary Language</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">AWS</span>
+        <span class="stat-label">Cloud Platform</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I work with</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-category-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C/C++</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Cloud Platform</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS </span>
+        <span class="skill-tag">AWS EC2</span>
+        <span class="skill-tag">AWS S3</span>
+        <span class="skill-tag">AWS Lambda</span>
+        <span class="skill-tag">AWS SNS</span>
+        <span class="skill-tag">AWS Cloudwatch</span>
+         <span class="skill-tag">AWS Autoscaling</span>
+        <span class="skill-tag">IAM</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Core Concepts</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Structures and Algorithms</span>
+        <span class="skill-tag">Computer Networks</span>
+        <span class="skill-tag">Operating Systems</span>
+        <span class="skill-tag">Database Management Systems</span>
+        <span class="skill-tag">Artificial Intelligence</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Visual Studio Code</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Nmap</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Owasp ZAP</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">AI and LLM Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Claude AI</span>
+        <span class="skill-tag">Chatgpt</span>
+        <span class="skill-tag">Gemini</span>
+        <span class="skill-tag">Cursor</span>
+        <span class="skill-tag">Github Copilot</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Gen AI and ML</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Large Language Model</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Gen AI</span>
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">Prompt Engineering</span>
+         <span class="skill-tag">Context Engineering</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-category-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">Teamwork</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Things I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-title">Self Healing Web Application Infrastructure</div>
+      <p class="project-desc">Built a resilient cloud infrastructure on AWS capable of automatically detecting failures and initiating recovery actions. Integrated CloudWatch monitoring, Lambda-based automation, SNS notifications, and Auto Scaling to improve application availability, fault tolerance, and operational reliability.</p>
+      <div class="project-techs">
+        <span class="project-tech">AWS EC2</span>
+        <span class="project-tech">AWS S3</span>
+        <span class="project-tech">AWS Lambda</span>
+        <span class="project-tech">IAM</span>
+        <span class="project-tech">AWS Cloudwatch</span>
+        <span class="project-tech">AWS SNS</span>
+        <span class="project-tech">AWS Autoscaling</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Public Charging Station with Privacy Audits</div>
+      <p class="project-desc">Developed a secure Arduino Nano–based public charging station designed to protect users from data theft and unauthorized access. Implemented real-time USB data monitoring, OLED-based status visualization, and instant buzzer alerts to detect and prevent potential security breaches during charging sessions.</p>
+      <div class="project-techs">
+        <span class="project-tech">IOT</span>
+        <span class="project-tech">Arduino Nano</span>
+        <span class="project-tech">USB Data Blocker</span>
+        <span class="project-tech">Voltage Sensor</span>
+        <span class="project-tech">RTC Module</span>
+        <span class="project-tech">OLED Display</span>
+        <span class="project-tech">Buzzer</span> 
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Adaptive Risk Assessment for Unseen Cyber Exploits</div>
+      <p class="project-desc">Designed and developed a machine learning–based cybersecurity solution to identify and assess previously unseen cyber threats. Built predictive models for threat classification and risk scoring, enhanced model performance through feature selection and optimization, and integrated an interactive dashboard for explainable security analytics.</p>
+      <div class="project-techs">
+        <span class="project-tech">Python</span>
+        <span class="project-tech">Machine Learning</span>
+        <span class="project-tech">Random Forest</span>
+        <span class="project-tech">XGBoost</span>
+        <span class="project-tech">Streamlit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">My journey</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="divider"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-role">Project Management Intern</div>
+      <div class="timeline-meta">Iteanz Technologies, Bengaluru &nbsp;•&nbsp; May 2025 – June 2025</div>
+      <div class="timeline-desc">
+        <ul style="padding-left: 1.2rem;">
+          <li>Gained practical exposure to project management processes by studying and working with industry tools such as Odoo and Zoho Projects.</li>
+          <li>Analyzed ongoing company projects to understand project planning, task allocation, progress tracking, and team collaboration in a professional environment.</li>
+          <li>Evaluated project workflows and provided improvement suggestions to enhance efficiency, resource utilization, and project execution.</li>
+          <li>Developed an understanding of how large organizations manage project lifecycles, stakeholder communication, and delivery timelines using project management platforms.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-role">MTech Integrated Software Engineering</div>
+      <div class="timeline-meta">VIT Vellore &nbsp;•&nbsp; 2022 – Present</div>
+      <div class="timeline-desc">Pursuing an integrated master's program in Software Engineering with coursework in Data Structures, Operating Systems, Database Management Systems, Cloud Computing, Computer Networks and Artificial Intelligence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Recognition</p>
+  <h2 class="section-title">Achievements</h2>
+  <div class="divider"></div>
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-icon">🤝</div>
+      <div>
+        <div class="achievement-title">Leadership / Club Role</div>
+        <div class="achievement-desc">Served as an RJ and a Secretary in VIT Community Radio - organized events and workshops for 100+ students. Actively contributed to a tamil live show Arivom Ayiram through the production of 16 episodes. Served as the manager of big tech and cultural fests like Riviera and Gravitas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <p class="section-label">Download</p>
+  <h2 class="section-title">Resume</h2>
+  <div class="divider" style="margin: 0 auto 2.5rem;"></div>
+  <div class="resume-card">
+    <div class="resume-icon">📄</div>
+    <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: var(--white);">Kheizar Nisha S</h3>
+    <p>Download my latest resume to learn more about my skills, experience, and academic background. Always open to exciting placement opportunities!</p>
+    <a href="Kheizar_Nisha_S.pdf"
+   download="Kheizar_Nisha_Resume.pdf"
+   class="btn-primary"
+   style="display: inline-block;">
+      ⬇ Download Resume
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Say hello</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>I'm actively looking for placement opportunities and internships. Whether you have a role, a project, or just want to connect — my inbox is always open!</p>
+      <div class="contact-links">
+        <a href="mailto:kheizarnisha@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span> kheizarnisha@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/kheizar-nisha-73211925b" target="_blank" class="contact-link">
+          <span class="contact-link-icon">💼</span> linkedin.com/in/kheizarnisha
+        </a>
+        <a href="https://github.com/kheizar-nisha30" target="_blank" class="contact-link">
+          <span class="contact-link-icon">🐙</span> github.com/kheizarnisha
+        </a>
+        <a href="tel:+919994529500" class="contact-link">
+          <span class="contact-link-icon">📱</span> +91 99945 29500
+        </a>
+      </div>
+    </div>
+    <div>
+    <form class="contact-form" action="https://formspree.io/f/xwvdknbo" method="POST">
+
+    <input type="text" name="name" placeholder="Your Name" required />
+
+    <input type="email" name="email" placeholder="Your Email" required />
+
+    <input type="text" name="subject" placeholder="Subject" />
+
+    <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+
+    <button type="submit" class="btn-primary" style="cursor:pointer; font-family: inherit;">
+        Send Message
+    </button>
+
+</form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <strong>Kheizar Nisha S</strong> &nbsp;•&nbsp; 2025 &nbsp;•&nbsp; MTech Integrated Software Engineering</p>
+</footer>
+
+</body>
+</html>
